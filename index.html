@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarunnya 360 | Together We Lead. Together We Grow. Together We Create Impact.</title>
+    <meta name="description" content="Tarunnya 360 is a youth empowerment platform in Bangladesh creating workshops, seminars, training, and opportunities for students.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1F4B',
+                        gold: '#E8A920',
+                        royal: '#1E3A8A',
+                        light: '#F8FAFC',
+                        dnavy: '#070d1f',
+                        dcard: '#0f1a35'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(30, 58, 138, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(232, 169, 32, 0.07) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(248, 250, 252, 0.5), rgba(248, 250, 252, 0.2)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230B1F4B' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            transition: background-color 0.3s ease;
+        }
+        .dark body {
+            background-color: #070d1f;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(30, 58, 138, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(232, 169, 32, 0.10) 0%, transparent 45%),
+                linear-gradient(to bottom, rgba(7, 13, 31, 0.6), rgba(7, 13, 31, 0.9)),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23E8A920' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .swoosh-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .dark .swoosh-shape { opacity: 0.20; }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .lang-bn .en-text { display: none; }
+        .lang-bn .bn-text { display: block; }
+        .lang-en .en-text { display: block; }
+        .lang-en .bn-text { display: none; }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 31, 75, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #E8A920; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0B1F4B; }
+        .dark ::-webkit-scrollbar-track { background: #070d1f; }
+
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Hero Slideshow */
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0; transform: scale(1.08);
+            transition: opacity 1.2s ease-in-out, transform 6s ease-out;
+        }
+        .hero-slide.active { opacity: 1; transform: scale(1); }
+        .hero-dot {
+            width: 10px; height: 10px; border-radius: 9999px;
+            background: rgba(255,255,255,0.45); transition: all .3s; cursor: pointer;
+        }
+        .hero-dot.active { background: #E8A920; width: 28px; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 dark:text-gray-200 bg-white/40 dark:bg-transparent antialiased overflow-x-hidden lang-en" id="body">
+
+    <!-- Sticky Navbar -->
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-dnavy/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="https://drive.google.com/thumbnail?id=1oKF13lmIuklV9j0fUn7IsUkZ19PhBa7d&sz=w200" alt="Tarunnya 360 Logo" class="h-12 w-auto object-contain rounded-full">
+                    <span class="font-heading font-bold text-xl text-navy dark:text-white tracking-tight hidden sm:block">TARUNNYA <span class="text-gold">360</span></span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Home</a>
+                    <a href="#events" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Events</a>
+                    <a href="#programs" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Programs</a>
+                    <a href="#partners" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Partners</a>
+                    <a href="#team" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Team</a>
+                    <a href="#resources" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Resources</a>
+                    <a href="#gallery" class="text-gray-700 dark:text-gray-300 hover:text-navy dark:hover:text-gold font-medium transition-colors">Gallery</a>
+
+                    <button onclick="toggleTheme()" id="theme-btn" aria-label="Toggle theme"
+                        class="w-10 h-10 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">
+                        <svg id="theme-icon-sun" class="w-5 h-5 text-navy dark:text-gold hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg id="theme-icon-moon" class="w-5 h-5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="toggleLanguage()" class="px-3 py-1 rounded-full border border-gray-300 dark:border-white/20 text-sm font-semibold hover:bg-gray-100 dark:hover:bg-white/10 transition-colors" id="lang-btn">
+                        BN
+                    </button>
+                    
+                    <a href="#join" class="bg-gold text-navy px-5 py-2.5 rounded-full font-bold hover:bg-yellow-500 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">Join Us</a>
+                </div>
+
+                <div class="md:hidden flex items-center gap-3">
+                    <button onclick="toggleTheme()" id="theme-btn-mobile" aria-label="Toggle theme"
+                        class="w-9 h-9 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-navy dark:text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </button>
+                    <button onclick="toggleLanguage()" class="px-2 py-1 rounded-full border border-gray-300 dark:border-white/20 text-xs font-semibold" id="lang-btn-mobile">BN</button>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-navy dark:text-white hover:text-gold focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:hidden hidden bg-white dark:bg-dcard border-t border-gray-100 dark:border-white/10" id="mobile-menu">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Home</a>
+                <a href="#events" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Events</a>
+                <a href="#programs" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Programs</a>
+                <a href="#partners" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Partners</a>
+                <a href="#team" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Team</a>
+                <a href="#resources" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Resources</a>
+                <a href="#gallery" class="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/10 rounded-md">Gallery</a>
+                <a href="#join" class="block px-3 py-2 bg-gold text-navy font-bold text-center rounded-md mt-4">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+
+        <!-- 1. Home / Hero Section -->
+        <section id="home" class="relative overflow-hidden py-20 lg:py-32 min-h-[90vh] flex items-center">
+            <!-- Slideshow background -->
+            <div id="hero-slider" class="absolute inset-0 z-0 bg-navy"></div>
+            <div class="absolute inset-0 z-[1] bg-gradient-to-b from-navy/80 via-navy/60 to-navy/85"></div>
+            <div id="hero-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6 animate-on-scroll">
+                        <span class="en-text">Together We Lead.<br>Together We Grow.<br><span class="text-gold">Together We Create Impact.</span></span>
+                        <span class="bn-text">একসাথে আমরা নেতৃত্ব দিই।<br>একসাথে আমরা বেড়ে উঠি।<br><span class="text-gold">একসাথে আমরা প্রভাব তৈরি করি।</span></span>
+                    </h1>
+                    <p class="text-lg text-gray-200 mb-10 animate-on-scroll" style="transition-delay: 100ms;">
+                        <span class="en-text">Tarunnya 360 is a premier youth empowerment platform in Bangladesh, dedicated to creating workshops, seminars, training, and opportunities for students to excel.</span>
+                        <span class="bn-text">তারুণ্য ৩৬০ বাংলাদেশের একটি শীর্ষস্থানীয় যুব ক্ষমতায়ন প্ল্যাটফর্ম, যা শিক্ষার্থীদের জন্য কর্মশালা, সেমিনার, প্রশিক্ষণ এবং সুযোগ তৈরি করতে নিবেদিত।</span>
+                    </p>
+                    
+                    <div class="flex justify-center gap-4 mb-16 animate-on-scroll" style="transition-delay: 200ms;">
+                        <a href="#join" class="bg-gold text-navy px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-500 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <span class="en-text">Join Us</span><span class="bn-text">আমাদের সাথে যোগ দিন</span>
+                        </a>
+                    </div>
+
+                    <div class="animate-on-scroll bg-white/10 border border-white/20 rounded-3xl p-8 max-w-2xl mx-auto backdrop-blur-md" style="transition-delay: 300ms;">
+                        <p class="text-gold font-semibold mb-4 uppercase tracking-wider text-sm">
+                            <span class="en-text">Countdown to EMERGE 2027</span><span class="bn-text">ইমার্জ ২০২৭ কাউন্টডাউন</span>
+                        </p>
+                        <div class="flex justify-center gap-4 text-white font-heading font-bold" id="countdown">
+                            <div class="flex flex-col items-center">
+                                <span class="text-4xl lg:text-5xl" id="days">00</span>
+                                <span class="text-xs uppercase font-sans font-semibold mt-1 text-gray-300">Days</span>
+                            </div>
+                            <span class="text-4xl lg:text-5xl text-gold">:</span>
+                            <div class="flex flex-col items-center">
+                                <span class="text-4xl lg:text-5xl" id="hours">00</span>
+                                <span class="text-xs uppercase font-sans font-semibold mt-1 text-gray-300">Hours</span>
+                            </div>
+                            <span class="text-4xl lg:text-5xl text-gold">:</span>
+                            <div class="flex flex-col items-center">
+                                <span class="text-4xl lg:text-5xl" id="minutes">00</span>
+                                <span class="text-xs uppercase font-sans font-semibold mt-1 text-gray-300">Mins</span>
+                            </div>
+                            <span class="text-4xl lg:text-5xl text-gold">:</span>
+                            <div class="flex flex-col items-center">
+                                <span class="text-4xl lg:text-5xl" id="seconds">00</span>
+                                <span class="text-xs uppercase font-sans font-semibold mt-1 text-gray-300">Secs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-light/70 dark:bg-dcard/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="animate-on-scroll">
+                        <h3 class="text-4xl lg:text-5xl font-heading font-extrabold text-navy dark:text-gold mb-2 stat-num" data-target="20" data-suffix="K+">0K+</h3>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium"><span class="en-text">Community</span><span class="bn-text">কমিউনিটি</span></p>
+                    </div>
+                    <div class="animate-on-scroll" style="transition-delay: 100ms;">
+                        <h3 class="text-4xl lg:text-5xl font-heading font-extrabold text-navy dark:text-gold mb-2 stat-num" data-target="50" data-suffix="+">0+</h3>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium"><span class="en-text">Events Held</span><span class="bn-text">অনুষ্ঠিত ইভেন্ট</span></p>
+                    </div>
+                    <div class="animate-on-scroll" style="transition-delay: 200ms;">
+                        <h3 class="text-4xl lg:text-5xl font-heading font-extrabold text-navy dark:text-gold mb-2 stat-num" data-target="30" data-suffix="+">0+</h3>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium"><span class="en-text">Partners</span><span class="bn-text">অংশীদার</span></p>
+                    </div>
+                    <div class="animate-on-scroll" style="transition-delay: 300ms;">
+                        <h3 class="text-4xl lg:text-5xl font-heading font-extrabold text-navy dark:text-gold mb-2 stat-num" data-target="15" data-suffix="K+">0K+</h3>
+                        <p class="text-gray-600 dark:text-gray-300 font-medium"><span class="en-text">Students Reached</span><span class="bn-text">শিক্ষার্থী পৌঁছেছে</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Event -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Featured Upcoming Event</span><span class="bn-text">ফিচার্ড আসন্ন ইভেন্ট</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="bg-navy rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row animate-on-scroll">
+                    <div class="md:w-1/2 p-10 lg:p-16 text-white flex flex-col justify-center relative">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gold rounded-bl-full opacity-20"></div>
+                        <span class="inline-block bg-gold text-navy text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide mb-4 w-max">Flagship Event</span>
+                        <h3 class="text-3xl lg:text-5xl font-heading font-bold mb-4">EMERGE 2027</h3>
+                        <p class="text-gray-300 mb-6 text-lg">Organised by Tarunnya 360 x RACEWU</p>
+                        <ul class="space-y-3 mb-8 text-gray-200">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                16 January 2027
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                03:00 PM - 08:00 PM
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                East West University Auditorium, Dhaka
+                            </li>
+                        </ul>
+                        <a href="#events" class="bg-gold text-navy text-center px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition-colors w-max">View Details</a>
+                    </div>
+                    <div class="md:w-1/2 bg-royal/20 relative min-h-[300px] flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-navy to-royal opacity-80"></div>
+                        <div class="absolute w-64 h-64 border-4 border-gold/30 rounded-full top-10 left-10"></div>
+                        <div class="absolute w-40 h-40 border-4 border-white/20 rounded-full bottom-10 right-10"></div>
+                        <span class="text-white/50 font-heading text-2xl z-10 tracking-widest">EMERGE 2027</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Events Section -->
+        <section id="events" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Our Events</span><span class="bn-text">আমাদের ইভেন্টসমূহ</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full"></div>
+                </div>
+
+                <div class="flex justify-center mb-12 space-x-4">
+                    <button onclick="openTab('upcoming')" id="tab-upcoming" class="px-6 py-2 rounded-full font-bold text-navy bg-gold transition-colors">Upcoming</button>
+                    <button onclick="openTab('past')" id="tab-past" class="px-6 py-2 rounded-full font-bold text-gray-500 dark:text-gray-300 hover:text-navy dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-colors">Past</button>
+                </div>
+
+                <div id="content-upcoming" class="tab-content active">
+                    <div id="emerge2027" class="bg-light dark:bg-dcard rounded-3xl p-8 lg:p-12 shadow-sm border border-gray-100 dark:border-white/10 animate-on-scroll">
+                        <div class="max-w-4xl mx-auto">
+                            <h3 class="text-3xl font-heading font-bold text-navy dark:text-white mb-2">EMERGE 2027</h3>
+                            <p class="text-gold font-bold mb-6">Organised by Tarunnya 360 x RACEWU</p>
+                            <p class="text-gray-600 dark:text-gray-300 mb-6">The flagship youth empowerment summit bringing together students, professionals, and industry leaders to shape the future of Bangladesh.</p>
+                            <div class="flex flex-wrap gap-3 mb-8 text-sm font-medium">
+                                <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-full border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">📅 16 January 2027</span>
+                                <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-full border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">📍 East West University Auditorium</span>
+                                <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-full border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">🕒 03:00 PM - 08:00 PM</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                                <div>
+                                    <h4 class="font-bold text-navy dark:text-white mb-3 text-xl">Event Schedule</h4>
+                                    <ul class="space-y-3 border-l-2 border-gold pl-4 text-gray-700 dark:text-gray-300">
+                                        <li><span class="font-bold text-navy dark:text-gold">03:00 PM</span> - Registration & Networking</li>
+                                        <li><span class="font-bold text-navy dark:text-gold">03:30 PM</span> - Opening Ceremony</li>
+                                        <li><span class="font-bold text-navy dark:text-gold">04:00 PM</span> - Keynote Sessions</li>
+                                        <li><span class="font-bold text-navy dark:text-gold">05:30 PM</span> - Tea Break</li>
+                                        <li><span class="font-bold text-navy dark:text-gold">06:00 PM</span> - Workshops & Panel Discussions</li>
+                                        <li><span class="font-bold text-navy dark:text-gold">07:30 PM</span> - Closing & Awards</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy dark:text-white mb-3 text-xl">FAQ</h4>
+                                    <div class="space-y-3 text-sm bg-white dark:bg-dnavy/60 p-6 rounded-xl border border-gray-100 dark:border-white/10 shadow-sm">
+                                        <details class="group cursor-pointer">
+                                            <summary class="font-medium text-gray-800 dark:text-gray-200 hover:text-gold">Is there a registration fee?</summary>
+                                            <p class="text-gray-600 dark:text-gray-400 mt-2 pl-4">No, the event is completely free for all registered students.</p>
+                                        </details>
+                                        <details class="group cursor-pointer">
+                                            <summary class="font-medium text-gray-800 dark:text-gray-200 hover:text-gold">Will I get a certificate?</summary>
+                                            <p class="text-gray-600 dark:text-gray-400 mt-2 pl-4">Yes, all attendees will receive a digital participation certificate.</p>
+                                        </details>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content-past" class="tab-content">
+                    <div class="bg-light dark:bg-dcard rounded-3xl p-8 lg:p-12 shadow-sm border border-gray-100 dark:border-white/10 animate-on-scroll">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            <div>
+                                <h3 class="text-3xl font-heading font-bold text-navy dark:text-white mb-2">SkillPath 2026</h3>
+                                <p class="text-gold font-bold mb-1">Presented by Provati Insurance PLC</p>
+                                <p class="text-gray-600 dark:text-gray-300 font-semibold mb-4">Organised by Tarunnya 360</p>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4"><strong>Date:</strong> 26 September 2026</p>
+                                <p class="text-gray-600 dark:text-gray-300 mb-4"><strong>Venue:</strong> Liberation War Museum Auditorium, Agargaon, Dhaka</p>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Our flagship youth skill development event that successfully equipped hundreds of students with practical career skills.</p>
+                                
+                                <h4 class="font-bold text-navy dark:text-white mb-3">E-Learning Partners</h4>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Creative IT Institute</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">ishikhon.com</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Ostad</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">English A2Z</span>
+                                </div>
+
+                                <h4 class="font-bold text-navy dark:text-white mt-6 mb-3">Community & Media Partners</h4>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">RACEWU</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Dhaka Post</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Desher News 24</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Gadget & Revive</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Rock & Drop</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">Talk Hope</span>
+                                    <span class="bg-white dark:bg-dnavy/60 px-4 py-2 rounded-lg shadow-sm text-sm font-medium border border-gray-100 dark:border-white/10 text-gray-700 dark:text-gray-300">National Brighten Association</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy dark:text-white mb-4">Event Gallery</h4>
+                                <div id="skillpath-gallery" class="grid grid-cols-2 gap-4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Programs Section -->
+        <section id="programs" class="py-20 bg-light/70 dark:bg-dcard/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Our Programs</span><span class="bn-text">আমাদের প্রোগ্রামসমূহ</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">We design impactful programs to bridge the gap between academic learning and real-world success.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll">
+                        <div class="w-14 h-14 bg-navy/10 dark:bg-gold/20 rounded-xl flex items-center justify-center mb-6 text-navy dark:text-gold">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Workshops</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Hands-on practical sessions on coding, design, public speaking, and entrepreneurship led by industry experts.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 bg-gold/20 rounded-xl flex items-center justify-center mb-6 text-gold">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Seminars</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Insightful sessions featuring successful leaders sharing their journeys, industry trends, and career advice.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-royal/10 dark:bg-royal/30 rounded-xl flex items-center justify-center mb-6 text-royal dark:text-blue-300">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Training</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Intensive bootcamps and certification courses designed to make students job-ready and competitive.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll">
+                        <div class="w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-6 text-green-600 dark:text-green-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Career & Interview Prep</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Mock interviews, CV reviews, and soft skills development to help you land your dream job.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-600 dark:text-purple-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Opportunities</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Connecting students with internships, scholarships, fellowships, and volunteer roles across Bangladesh.</p>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-dcard p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 dark:border-white/10 animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="w-14 h-14 bg-orange-100 dark:bg-orange-900/30 rounded-xl flex items-center justify-center mb-6 text-orange-600 dark:text-orange-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy dark:text-white mb-3">Networking</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4">Building a strong community of like-minded individuals to collaborate, learn, and grow together.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Partners & Sponsors Section -->
+        <section id="partners" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Partners & Sponsors</span><span class="bn-text">অংশীদার ও স্পনসর</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">We collaborate with visionary organizations that believe in the potential of the youth.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-20 animate-on-scroll">
+                    <a href="https://provatiinsurance.com" target="_blank" rel="noopener noreferrer" class="block hover:-translate-y-1 transition-transform"><div class="bg-white border-gray-100 rounded-xl p-5 flex items-center justify-center border hover:shadow-md transition-shadow h-32">
+                        <img src="https://provatiinsurance.com/frontend/images/logo.png" alt="Provati Insurance logo" loading="lazy" referrerpolicy="no-referrer" class="max-h-16 max-w-full object-contain" onerror="this.outerHTML='<span class=&quot;font-heading font-bold text-gray-500&quot;>Provati Insurance</span>'">
+                    </div></a>
+                    <a href="https://www.creativeitinstitute.com" target="_blank" rel="noopener noreferrer" class="block hover:-translate-y-1 transition-transform"><div class="bg-white border-gray-100 rounded-xl p-5 flex items-center justify-center border hover:shadow-md transition-shadow h-32">
+                        <img src="https://www.creativeitinstitute.com/images/website/image_855912_6ae1c03c355b1.webp" alt="Creative IT logo" loading="lazy" referrerpolicy="no-referrer" class="max-h-16 max-w-full object-contain" onerror="this.outerHTML='<span class=&quot;font-heading font-bold text-gray-500&quot;>Creative IT</span>'">
+                    </div></a>
+                    <a href="https://eshikhon.com.bd" target="_blank" rel="noopener noreferrer" class="block hover:-translate-y-1 transition-transform"><div class="bg-white border-gray-100 rounded-xl p-5 flex items-center justify-center border hover:shadow-md transition-shadow h-32">
+                        <img src="https://eshikhon.com.bd/wp-content/uploads/2025/05/eShikhon-Logo-2025-04.png" alt="eShikhon logo" loading="lazy" referrerpolicy="no-referrer" class="max-h-16 max-w-full object-contain" onerror="this.outerHTML='<span class=&quot;font-heading font-bold text-gray-500&quot;>eShikhon</span>'">
+                    </div></a>
+                    <a href="https://ostad.app" target="_blank" rel="noopener noreferrer" class="block hover:-translate-y-1 transition-transform"><div class="bg-navy border-navy rounded-xl p-5 flex items-center justify-center border hover:shadow-md transition-shadow h-32">
+                        <img src="https://cdn.ostad.app/public/upload/2024-03-20T04-26-32.799Z-ostad_logo_light@512x%20(2).png" alt="Ostad logo" loading="lazy" referrerpolicy="no-referrer" class="max-h-16 max-w-full object-contain" onerror="this.outerHTML='<span class=&quot;font-heading font-bold text-gray-500&quot;>Ostad</span>'">
+                    </div></a>
+                    <a href="https://englisha2z.com.bd" target="_blank" rel="noopener noreferrer" class="block hover:-translate-y-1 transition-transform"><div class="bg-white border-gray-100 rounded-xl p-5 flex items-center justify-center border hover:shadow-md transition-shadow h-32">
+                        <img src="https://englisha2z.com.bd/images/logo/logo.svg" alt="English A2Z logo" loading="lazy" referrerpolicy="no-referrer" class="max-h-16 max-w-full object-contain" onerror="this.outerHTML='<span class=&quot;font-heading font-bold text-gray-500&quot;>English A2Z</span>'">
+                    </div></a>
+                </div>
+
+                <div class="max-w-3xl mx-auto animate-on-scroll">
+                    <h3 class="text-2xl font-bold text-navy dark:text-white mb-6">Become a Sponsor</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">Partner with Tarunnya 360 and connect with thousands of bright, ambitious students and future leaders.</p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="border-l-4 border-gold pl-4 py-2">
+                            <h4 class="font-bold text-navy dark:text-white">Platinum Sponsor</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Title rights, premium branding, speaking slots.</p>
+                        </div>
+                        <div class="border-l-4 border-royal pl-4 py-2">
+                            <h4 class="font-bold text-navy dark:text-white">Gold Sponsor</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Prime logo placement, exhibition booth, social media features.</p>
+                        </div>
+                        <div class="border-l-4 border-gray-400 pl-4 py-2">
+                            <h4 class="font-bold text-navy dark:text-white">Silver Sponsor</h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Logo placement on materials and event website.</p>
+                        </div>
+                    </div>
+
+                    <a href="#" class="inline-flex items-center gap-2 text-navy dark:text-gold font-bold hover:text-gold dark:hover:text-yellow-400 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Download Sponsorship Proposal (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Team Section -->
+        <section id="team" class="py-20 bg-light/70 dark:bg-dcard/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Executive Committee</span><span class="bn-text">কার্যনির্বাহী কমিটি</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">The passionate individuals working tirelessly behind the scenes to empower the youth.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1RPPaWY8MLAEJzc--HqeEWgsjkSR4yb39&sz=w800" alt="Ali Akber Rafi" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">Ali Akber Rafi</h3>
+                                <p class="text-gold text-sm font-medium">Executive Director</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Empowering youth is not just our mission, it's our responsibility to build a better tomorrow."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1PLmpYLlzZdKo-nVm5kyEaAWt57vsTTka&sz=w800" alt="Saimon Ahmed Sorgo" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">Saimon Ahmed Sorgo</h3>
+                                <p class="text-gold text-sm font-medium">Events & Operations</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Great events create lasting memories and inspire people to take action."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1K4dKZFZ8b1CnUo9_pOAXh9Z_fo8nngot&sz=w800" alt="Subrata Debnath" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">Subrata Debnath</h3>
+                                <p class="text-gold text-sm font-medium">Finance & Branding</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Strategic branding and sound financial management are the pillars of sustainable growth."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1KCtDm-jO9ZB8_ytjt8PdFw8d8fJJWsZs&sz=w800" alt="M. Sirajul Islam" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">M. Sirajul Islam</h3>
+                                <p class="text-gold text-sm font-medium">Creative Strategy & Visual</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Visual storytelling has the power to move hearts and minds."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll" style="transition-delay: 100ms;">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1YAXJtBChDO84l1kjc05cUPfs4OI58oSf&sz=w800" alt="Hamidul Islam Sakib" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">Hamidul Islam Sakib</h3>
+                                <p class="text-gold text-sm font-medium">Technology & Communications</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Technology bridges gaps and amplifies our message to the world."</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group animate-on-scroll" style="transition-delay: 200ms;">
+                        <div class="h-64 bg-gray-200 dark:bg-white/10 relative overflow-hidden flex items-center justify-center">
+                            <img src="https://drive.google.com/thumbnail?id=1-tGrHD7u9nmO2zwir2evOvMDGFt_5ylU&sz=w800" alt="Md. Mehedi Alam Nayem" class="w-full h-full object-cover object-top">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent z-10"></div>
+                            <div class="absolute bottom-4 left-4 z-20 text-white">
+                                <h3 class="font-bold text-xl">Md. Mehedi Alam Nayem</h3>
+                                <p class="text-gold text-sm font-medium">Public Relations</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-600 dark:text-gray-300 italic text-sm">"Building strong relationships is the key to creating lasting impact."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Resources Section -->
+        <section id="resources" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Resources</span><span class="bn-text">রিসোর্সসমূহ</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                    <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">Learn, grow, and stay motivated with our curated resources.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-light dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all animate-on-scroll group">
+                        <div class="h-48 bg-gray-300 dark:bg-white/10 relative flex items-center justify-center">
+                            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors"></div>
+                            <svg class="w-12 h-12 text-white z-10 opacity-80" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-gold uppercase tracking-wider mb-2 block">Video</span>
+                            <h3 class="text-lg font-bold text-navy dark:text-white mb-2 group-hover:text-royal dark:group-hover:text-gold transition-colors">Ace Your Next Interview</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Expert tips on body language, answering tough questions, and making a lasting impression.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-light dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all animate-on-scroll group" style="transition-delay: 100ms;">
+                        <div class="h-48 bg-gray-300 dark:bg-white/10 relative flex items-center justify-center">
+                            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors"></div>
+                            <svg class="w-12 h-12 text-white z-10 opacity-80" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path></svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-royal dark:text-blue-400 uppercase tracking-wider mb-2 block">Article</span>
+                            <h3 class="text-lg font-bold text-navy dark:text-white mb-2 group-hover:text-royal dark:group-hover:text-gold transition-colors">Top 10 Career Tips for 2027</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">Navigate the changing job market with these actionable career strategies for students.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-light dark:bg-dcard rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all animate-on-scroll group" style="transition-delay: 200ms;">
+                        <div class="h-48 bg-gray-300 dark:bg-white/10 relative flex items-center justify-center">
+                            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors"></div>
+                            <svg class="w-12 h-12 text-white z-10 opacity-80" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 3a1 1 0 00-1.447-.894L8.763 6H5a3 3 0 000 6h.28l1.771 5.316A1 1 0 008 18h1a1 1 0 001-1v-4.382l6.553 3.276A1 1 0 0018 15V3z" clip-rule="evenodd"></path></svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider mb-2 block">Motivation</span>
+                            <h3 class="text-lg font-bold text-navy dark:text-white mb-2 group-hover:text-royal dark:group-hover:text-gold transition-colors">Overcoming Imposter Syndrome</h3>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm">A guide for students to build confidence and embrace their unique potential.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Gallery Section -->
+        <section id="gallery" class="py-20 bg-light/70 dark:bg-dcard/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Gallery</span><span class="bn-text">গ্যালারি</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 animate-on-scroll">
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1Ddgw8keR4nbtLF8JoNWlXCCDHtxap5iM&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1Ddgw8keR4nbtLF8JoNWlXCCDHtxap5iM&sz=w1600" alt="Tarunnya 360 gallery photo 1" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1_8MJX4xfwXvnZMprJGm3bEZ2CtOqIUzL&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1_8MJX4xfwXvnZMprJGm3bEZ2CtOqIUzL&sz=w1600" alt="Tarunnya 360 gallery photo 2" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1Dsz6WgmDuEQRJDGsRPmvyDfADSX1YzgW&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1Dsz6WgmDuEQRJDGsRPmvyDfADSX1YzgW&sz=w1600" alt="Tarunnya 360 gallery photo 3" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1iTlZPv4zT74SlriqbnHZbgvE6cJcfDn8&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1iTlZPv4zT74SlriqbnHZbgvE6cJcfDn8&sz=w1600" alt="Tarunnya 360 gallery photo 4" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1OMsT-HHbOUl7lWemWZ3O6f5bGY620F3N&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1OMsT-HHbOUl7lWemWZ3O6f5bGY620F3N&sz=w1600" alt="Tarunnya 360 gallery photo 5" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer overflow-hidden rounded-xl aspect-[3/2] bg-gray-300 dark:bg-white/10" onclick="openLightbox('https://drive.google.com/thumbnail?id=1xoLBiEQIMw5yxVNC82mwFg5jyNfxxYLv&sz=w1600')">
+                        <img src="https://drive.google.com/thumbnail?id=1xoLBiEQIMw5yxVNC82mwFg5jyNfxxYLv&sz=w1600" alt="Tarunnya 360 gallery photo 6" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x800/0B1F4B/E8A920?text=Image+Unavailable';">
+                        <div class="absolute inset-0 bg-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox Modal -->
+        <div id="lightbox" onclick="closeLightbox()">
+            <button class="absolute top-6 right-6 text-white hover:text-gold transition-colors">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery Image">
+        </div>
+
+        <!-- 8. Join Us Section -->
+        <section id="join" class="py-20 bg-navy relative overflow-hidden">
+            <div class="swoosh-shape bg-gold w-[600px] h-[600px] top-[-200px] right-[-200px] opacity-10"></div>
+            <div class="swoosh-shape bg-royal w-[500px] h-[500px] bottom-[-150px] left-[-150px] opacity-20"></div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-10 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-white mb-4">
+                        <span class="en-text">Join Our Community</span><span class="bn-text">আমাদের কমিউনিটিতে যোগ দিন</span>
+                    </h2>
+                    <p class="text-gray-300">Be part of a movement that empowers the youth of Bangladesh.</p>
+                </div>
+
+                <div class="bg-white dark:bg-dcard rounded-3xl p-8 lg:p-12 shadow-2xl animate-on-scroll">
+                    <form id="join-form" data-subject="New Join Application - Tarunnya 360" class="grid grid-cols-1 md:grid-cols-2 gap-6" action="https://formsubmit.co/ajax/info.tarunnya360@gmail.com" method="POST">
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500" placeholder="Your Full Name" name="Full Name" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">University / College</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500" placeholder="Your Institution" name="University / College" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500" placeholder="you@example.com" name="Email" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500" placeholder="01XXXXXXXXX" name="Phone" required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Area of Interest</label>
+                            <select name="Area of Interest" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-700 dark:text-gray-300">
+                                <option value="" disabled selected>Select an option</option>
+                                <option>Volunteer</option>
+                                <option>General Member</option>
+                                <option>Marketing & PR</option>
+                                <option>Event Management</option>
+                                <option>Content & Design</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2 mt-4">
+                            <button type="submit" class="w-full bg-gold text-navy font-bold text-lg py-4 rounded-xl hover:bg-yellow-500 transition-colors shadow-lg">Submit Application</button>
+                            <p class="form-msg hidden mt-4 text-center text-sm font-medium"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Contact Section -->
+        <section id="contact" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-3xl lg:text-4xl font-heading font-bold text-navy dark:text-white mb-4">
+                        <span class="en-text">Get in Touch</span><span class="bn-text">যোগাযোগ করুন</span>
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mx-auto rounded-full mb-6"></div>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-8 animate-on-scroll">
+                    <div class="bg-navy text-white p-8 rounded-2xl shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-gold rounded-bl-full opacity-20"></div>
+                        <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4">
+                                <svg class="w-6 h-6 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>107 Khan Mension, Motijheel,<br>Dhaka 1000, Bangladesh</span>
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <svg class="w-6 h-6 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <a href="tel:01759239297" class="hover:text-gold transition-colors">01759-239297</a>
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <svg class="w-6 h-6 text-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <a href="mailto:info.tarunnya360@gmail.com" class="hover:text-gold transition-colors">info.tarunnya360@gmail.com</a>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-8 flex gap-4">
+                            <a href="https://wa.me/8801759239297" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                WhatsApp Us
+                            </a>
+                            <a href="https://facebook.com/tarunnya360" target="_blank" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-colors">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                Facebook
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Bing Maps Embed -->
+                    <div class="rounded-2xl overflow-hidden border border-gray-300 dark:border-white/10 shadow-sm h-72 w-full">
+                        <iframe
+                            src="https://www.bing.com/maps/embed?h=400&w=800&cp=23.704752~90.399450&lvl=14.4&typ=d&sty=r&q=107+Khan+Mension%2C+Motijheel+%2C+Dhaka%2C+Bangladesh%2C+1000&FORM=MBEDV8"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Tarunnya 360 Location — 107 Khan Mension, Motijheel, Dhaka">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://drive.google.com/thumbnail?id=1oKF13lmIuklV9j0fUn7IsUkZ19PhBa7d&sz=w200" alt="Tarunnya 360 Logo" class="h-10 w-auto object-contain rounded-full bg-white p-1">
+                        <span class="font-heading font-bold text-xl tracking-tight">TARUNNYA <span class="text-gold">360</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Together We Lead. Together We Grow. Together We Create Impact.</p>
+                    <div class="flex gap-4">
+                        <a href="https://facebook.com/tarunnya360" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/tarunnya360" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#events" class="hover:text-gold transition-colors">Events</a></li>
+                        <li><a href="#programs" class="hover:text-gold transition-colors">Programs</a></li>
+                        <li><a href="#team" class="hover:text-gold transition-colors">Our Team</a></li>
+                        <li><a href="#gallery" class="hover:text-gold transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>107 Khan Mension, Motijheel</li>
+                        <li>Dhaka 1000, Bangladesh</li>
+                        <li><a href="tel:01759239297" class="hover:text-gold transition-colors">01759-239297</a></li>
+                        <li><a href="mailto:info.tarunnya360@gmail.com" class="hover:text-gold transition-colors">info.tarunnya360@gmail.com</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on our latest events and opportunities.</p>
+                    <form id="news-form" data-subject="New Newsletter Subscriber - Tarunnya 360" class="flex flex-col gap-2" action="https://formsubmit.co/ajax/info.tarunnya360@gmail.com" method="POST">
+                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <input type="email" name="Email" placeholder="Your Email" class="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-gold" required>
+                        <button type="submit" class="bg-gold text-navy font-bold py-2 rounded-lg hover:bg-yellow-500 transition-colors">Subscribe</button>
+                        <p class="form-msg hidden text-sm"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Tarunnya 360. All rights reserved. Designed for Impact.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/8801759239297" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all transform hover:scale-110 flex items-center justify-center">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script>
+        // --- 1. Theme Toggle ---
+        (function initTheme() {
+            const saved = localStorage.getItem('tarunnya-theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useDark = saved ? saved === 'dark' : false; // default: light
+            if (useDark) document.documentElement.classList.add('dark');
+            updateThemeIcons();
+        })();
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('tarunnya-theme', isDark ? 'dark' : 'light');
+            updateThemeIcons();
+        }
+
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const sun = document.getElementById('theme-icon-sun');
+            const moon = document.getElementById('theme-icon-moon');
+            if (!sun || !moon) return;
+            if (isDark) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        // --- 2. Scroll Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
+
+        // --- 3. Live Countdown ---
+        const targetDate = new Date('2027-01-16T15:00:00+06:00').getTime();
+        function updateCountdown() {
+            const distance = targetDate - new Date().getTime();
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = "<p class='text-2xl font-bold'>Event Started!</p>";
+                return;
+            }
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById('days').innerText = String(d).padStart(2, '0');
+            document.getElementById('hours').innerText = String(h).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(m).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(s).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- 4. Event Tabs ---
+        function openTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('content-' + tabName).classList.add('active');
+            const btnUpcoming = document.getElementById('tab-upcoming');
+            const btnPast = document.getElementById('tab-past');
+            if (tabName === 'upcoming') {
+                btnUpcoming.classList.add('bg-gold', 'text-navy');
+                btnUpcoming.classList.remove('text-gray-500', 'hover:bg-gray-100');
+                btnPast.classList.remove('bg-gold', 'text-navy');
+                btnPast.classList.add('text-gray-500', 'hover:bg-gray-100');
+            } else {
+                btnPast.classList.add('bg-gold', 'text-navy');
+                btnPast.classList.remove('text-gray-500', 'hover:bg-gray-100');
+                btnUpcoming.classList.remove('bg-gold', 'text-navy');
+                btnUpcoming.classList.add('text-gray-500', 'hover:bg-gray-100');
+            }
+        }
+
+        // --- 5. Lightbox ---
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- 6. Language Toggle ---
+        function toggleLanguage() {
+            const body = document.getElementById('body');
+            const btn = document.getElementById('lang-btn');
+            const btnMobile = document.getElementById('lang-btn-mobile');
+            if (body.classList.contains('lang-en')) {
+                body.classList.remove('lang-en');
+                body.classList.add('lang-bn');
+                btn.innerText = 'EN';
+                btnMobile.innerText = 'EN';
+            } else {
+                body.classList.remove('lang-bn');
+                body.classList.add('lang-en');
+                btn.innerText = 'BN';
+                btnMobile.innerText = 'BN';
+            }
+        }
+
+        // --- 7. Navbar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // --- 8. Hero Slideshow ---
+        (function heroSlideshow() {
+            const ids = [
+                '1UgopRn02-kIRAp40KpgZFerafk3zjWiH',
+                '1Ddgw8keR4nbtLF8JoNWlXCCDHtxap5iM',
+                '1_8MJX4xfwXvnZMprJGm3bEZ2CtOqIUzL',
+                '1Dsz6WgmDuEQRJDGsRPmvyDfADSX1YzgW',
+                '1iTlZPv4zT74SlriqbnHZbgvE6cJcfDn8',
+                '1OMsT-HHbOUl7lWemWZ3O6f5bGY620F3N'
+            ];
+            const slider = document.getElementById('hero-slider');
+            const dotsBox = document.getElementById('hero-dots');
+            let current = 0, timer;
+
+            const slides = ids.map((id, i) => {
+                const url = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1920';
+                new Image().src = url; // preload
+                const s = document.createElement('div');
+                s.className = 'hero-slide' + (i === 0 ? ' active' : '');
+                s.style.backgroundImage = "url('" + url + "')";
+                slider.appendChild(s);
+
+                const d = document.createElement('button');
+                d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+                d.setAttribute('aria-label', 'Slide ' + (i + 1));
+                d.onclick = () => { show(i); restart(); };
+                dotsBox.appendChild(d);
+                return { s, d };
+            });
+
+            function show(n) {
+                slides[current].s.classList.remove('active');
+                slides[current].d.classList.remove('active');
+                current = n;
+                slides[current].s.classList.add('active');
+                slides[current].d.classList.add('active');
+            }
+            function restart() {
+                clearInterval(timer);
+                timer = setInterval(() => show((current + 1) % slides.length), 5000);
+            }
+            restart();
+        })();
+
+        // --- 9. SkillPath Event Gallery ---
+                const skillpathPhotoIds = [
+            '1Ddgw8keR4nbtLF8JoNWlXCCDHtxap5iM',
+            '1_8MJX4xfwXvnZMprJGm3bEZ2CtOqIUzL',
+            '1xoLBiEQIMw5yxVNC82mwFg5jyNfxxYLv',
+            '1iTlZPv4zT74SlriqbnHZbgvE6cJcfDn8'
+        ];
+        (function renderSkillpathGallery() {
+            const box = document.getElementById('skillpath-gallery');
+            if (!box) return;
+            const count = Math.max(4, skillpathPhotoIds.length);
+            for (let i = 0; i < count; i++) {
+                const id = skillpathPhotoIds[i];
+                const cell = document.createElement('div');
+                if (id) {
+                    const thumb = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800';
+                    const full = 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600';
+                    cell.className = 'relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] w-full bg-gray-300 dark:bg-white/10';
+                    cell.onclick = () => openLightbox(full);
+                    cell.innerHTML = '<img src="' + thumb + '" alt="SkillPath 2026 photo ' + (i + 1) + '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src=\'https://placehold.co/800x600/0B1F4B/E8A920?text=Image+Unavailable\';">';
+                } else {
+                    cell.className = 'bg-gray-300 dark:bg-white/10 rounded-xl h-32 w-full flex items-center justify-center text-gray-500 dark:text-gray-400 text-sm';
+                    cell.textContent = 'Photo Placeholder';
+                }
+                box.appendChild(cell);
+            }
+        })();
+
+        // --- 10. Stats Count-up ---
+        (function statsCountUp() {
+            const els = document.querySelectorAll('.stat-num');
+            const run = (el) => {
+                const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+                const dur = 2000, start = performance.now();
+                (function tick(now) {
+                    const t = Math.min((now - start) / dur, 1);
+                    const eased = 1 - Math.pow(1 - t, 3);
+                    el.textContent = Math.round(target * eased) + (t === 1 ? suffix : '');
+                    if (t < 1) requestAnimationFrame(tick);
+                })(start);
+            };
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+            }, { threshold: 0.4 });
+            els.forEach(el => io.observe(el));
+        })();
+        // --- 11. Form Submit (FormSubmit.co -> info.tarunnya360@gmail.com) ---
+        document.querySelectorAll('#join-form, #news-form').forEach(form => {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                const msg = form.querySelector('.form-msg');
+                const label = btn.textContent;
+                const data = new FormData(form);
+                data.append('_subject', form.dataset.subject);
+                data.append('_captcha', 'false');
+                data.append('_template', 'table');
+                btn.disabled = true; btn.textContent = 'Sending...';
+                msg.classList.add('hidden');
+                try {
+                    const res = await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+                    const json = await res.json();
+                    if (res.ok && (json.success === 'true' || json.success === true)) {
+                        form.reset();
+                        msg.textContent = form.id === 'join-form'
+                            ? 'Thank you! Your application has been submitted. We will contact you soon.'
+                            : 'Thank you for subscribing!';
+                        msg.className = 'form-msg mt-4 text-center text-sm font-medium text-green-600';
+                        if (form.id === 'news-form') msg.className = 'form-msg text-sm text-green-400';
+                    } else { throw new Error(json.message || 'Failed'); }
+                } catch (err) {
+                    msg.textContent = 'Something went wrong. Please try again or email us directly.';
+                    msg.className = 'form-msg mt-4 text-center text-sm font-medium text-red-500';
+                    if (form.id === 'news-form') msg.className = 'form-msg text-sm text-red-400';
+                }
+                btn.disabled = false; btn.textContent = label;
+            });
+        });
+    </script>
+</body>
+</html>
