@@ -121,9 +121,6 @@
         }
         .hero-dot.active { background: #E8A920; width: 28px; }
     </style>
-
-    <!-- jsPDF (client-side PDF generation for the Join form) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="font-sans text-gray-800 dark:text-gray-200 bg-white/40 dark:bg-transparent antialiased overflow-x-hidden lang-en" id="body">
 
@@ -752,12 +749,9 @@
                 </div>
 
                 <div class="bg-white dark:bg-dcard rounded-3xl p-8 lg:p-12 shadow-2xl animate-on-scroll">
-                    <iframe name="formsubmit_frame" id="formsubmit_frame" style="display:none" title="Form submission"></iframe>
-                    <form id="join-form" data-subject="New Join Application - Tarunnya 360" class="grid grid-cols-1 md:grid-cols-2 gap-6" action="https://formsubmit.co/amithassan58296v@gmail.com" method="POST" enctype="multipart/form-data" target="formsubmit_frame">
-                        <input type="hidden" name="_subject" value="New Join Application - Tarunnya 360">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <form id="join-form" data-subject="New Join Application - Tarunnya 360" class="grid grid-cols-1 md:grid-cols-2 gap-6" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="c6df1c79-a027-4a76-ba4f-81b53aa7f5fe">
+                        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
                             <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-white/20 focus:ring-2 focus:ring-gold outline-none bg-white dark:bg-dnavy/60 text-gray-800 dark:text-white placeholder-gray-400 dark:placeholder-gray-500" placeholder="Your Full Name" name="Full Name" required>
@@ -898,8 +892,9 @@
                 <div>
                     <h4 class="font-bold text-lg mb-4">Newsletter</h4>
                     <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on our latest events and opportunities.</p>
-                    <form id="news-form" data-subject="New Newsletter Subscriber - Tarunnya 360" class="flex flex-col gap-2" action="https://formsubmit.co/ajax/amithassan58296v@gmail.com" method="POST">
-                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <form id="news-form" data-subject="New Newsletter Subscriber - Tarunnya 360" class="flex flex-col gap-2" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="c6df1c79-a027-4a76-ba4f-81b53aa7f5fe">
+                        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
                         <input type="email" name="Email" placeholder="Your Email" class="px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-gold" required>
                         <button type="submit" class="bg-gold text-navy font-bold py-2 rounded-lg hover:bg-yellow-500 transition-colors">Subscribe</button>
                         <p class="form-msg hidden text-sm"></p>
@@ -1124,121 +1119,38 @@
             }, { threshold: 0.4 });
             els.forEach(el => io.observe(el));
         })();
-        // --- 11. Forms ---
-        // Join form: generate a PDF and send it as an email attachment through FormSubmit.
-        // Uses the native multipart POST (required by FormSubmit for attachments) into a
-        // hidden iframe so the page does not reload.
+        // --- 11. Forms (Web3Forms) ---
+        // Join form: send the application details as a structured email.
         (function initJoinForm() {
             const form = document.getElementById('join-form');
             if (!form) return;
-            const frame = document.getElementById('formsubmit_frame');
             const btn = form.querySelector('button[type="submit"]');
             const msg = form.querySelector('.form-msg');
-            let submitting = false;
-            let fallbackTimer = null;
 
-            // Attach the generated PDF to the native form submission.
-            form.addEventListener('formdata', (event) => {
-                if (!window.jspdf || !window.jspdf.jsPDF) return;
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const label = btn.textContent;
+                const data = new FormData(form);
+                const name = (data.get('Full Name') || '').toString().trim();
+                const email = (data.get('Email') || '').toString().trim();
+                data.append('subject', form.dataset.subject + (name ? ' - ' + name : ''));
+                if (email) data.append('replyto', email);
+                btn.disabled = true; btn.textContent = 'Sending...';
+                msg.classList.add('hidden');
                 try {
-                    const { jsPDF } = window.jspdf;
-                    const val = (key) => {
-                        const raw = (event.formData.get(key) || '').toString().trim();
-                        return raw || 'Not provided';
-                    };
-
-                    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-                    const pageW = doc.internal.pageSize.getWidth();
-                    const pageH = doc.internal.pageSize.getHeight();
-                    const now = new Date();
-                    const submittedAt = now.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
-
-                    // Header band
-                    doc.setFillColor(11, 31, 75);
-                    doc.rect(0, 0, pageW, 110, 'F');
-                    doc.setFillColor(232, 169, 32);
-                    doc.rect(0, 110, pageW, 6, 'F');
-                    doc.setTextColor(255, 255, 255);
-                    doc.setFont('helvetica', 'bold');
-                    doc.setFontSize(24);
-                    doc.text('Tarunnya 360', 40, 54);
-                    doc.setFont('helvetica', 'normal');
-                    doc.setFontSize(13);
-                    doc.text('Join Our Community - Application', 40, 80);
-
-                    // Body
-                    doc.setTextColor(11, 31, 75);
-                    doc.setFont('helvetica', 'bold');
-                    doc.setFontSize(16);
-                    doc.text('Applicant Information', 40, 164);
-
-                    const rows = [
-                        ['Full Name', val('Full Name')],
-                        ['University / College', val('University / College')],
-                        ['Email Address', val('Email')],
-                        ['Phone Number', val('Phone')],
-                        ['Area of Interest', val('Area of Interest')],
-                        ['Submitted At', submittedAt]
-                    ];
-
-                    let y = 200;
-                    const labelX = 40;
-                    const valueX = 230;
-                    rows.forEach(([label, value]) => {
-                        doc.setFont('helvetica', 'bold');
-                        doc.setFontSize(11);
-                        doc.setTextColor(100, 116, 139);
-                        doc.text(label, labelX, y);
-                        doc.setFont('helvetica', 'normal');
-                        doc.setFontSize(12);
-                        doc.setTextColor(17, 24, 39);
-                        const lines = doc.splitTextToSize(value, pageW - valueX - 40);
-                        doc.text(lines, valueX, y);
-                        doc.setDrawColor(226, 232, 240);
-                        doc.line(labelX, y + 12, pageW - 40, y + 12);
-                        y += Math.max(34, 22 + lines.length * 16);
-                    });
-
-                    // Footer
-                    doc.setFont('helvetica', 'normal');
-                    doc.setFontSize(9);
-                    doc.setTextColor(148, 163, 184);
-                    doc.text('Submitted via the Tarunnya 360 website', pageW / 2, pageH - 40, { align: 'center' });
-
-                    const safeName = val('Full Name').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '') || 'Applicant';
-                    const blob = doc.output('blob');
-                    const file = new File([blob], 'Tarunnya-360-Application-' + safeName + '.pdf', { type: 'application/pdf' });
-                    event.formData.append('attachment', file);
+                    const res = await fetch(form.action, { method: 'POST', body: data });
+                    const json = await res.json();
+                    if (res.ok && (json.success === 'true' || json.success === true)) {
+                        form.reset();
+                        msg.textContent = 'Thank you! Your application has been submitted. We will contact you soon.';
+                        msg.className = 'form-msg mt-4 text-center text-sm font-medium text-green-600';
+                    } else { throw new Error(json.message || 'Failed'); }
                 } catch (err) {
-                    console.error('PDF generation failed:', err);
+                    msg.textContent = 'Something went wrong. Please try again or email us directly.';
+                    msg.className = 'form-msg mt-4 text-center text-sm font-medium text-red-500';
                 }
+                btn.disabled = false; btn.textContent = label;
             });
-
-            form.addEventListener('submit', () => {
-                submitting = true;
-                btn.disabled = true;
-                btn.textContent = 'Sending...';
-                if (msg) msg.classList.add('hidden');
-                // Safety net in case the frame's load event never fires (e.g. blocked by X-Frame-Options).
-                fallbackTimer = setTimeout(finish, 8000);
-            });
-
-            if (frame) {
-                frame.addEventListener('load', finish);
-            }
-
-            function finish() {
-                if (!submitting) return;
-                submitting = false;
-                if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
-                form.reset();
-                btn.disabled = false;
-                btn.textContent = 'Submit Application';
-                if (msg) {
-                    msg.textContent = 'Thank you! Your application has been submitted. We will contact you soon.';
-                    msg.className = 'form-msg mt-4 text-center text-sm font-medium text-green-600';
-                }
-            }
         })();
 
         // Newsletter form: AJAX submission (no attachment).
@@ -1249,13 +1161,11 @@
                 const msg = form.querySelector('.form-msg');
                 const label = btn.textContent;
                 const data = new FormData(form);
-                data.append('_subject', form.dataset.subject);
-                data.append('_captcha', 'false');
-                data.append('_template', 'table');
+                data.append('subject', form.dataset.subject);
                 btn.disabled = true; btn.textContent = 'Sending...';
                 msg.classList.add('hidden');
                 try {
-                    const res = await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
+                    const res = await fetch(form.action, { method: 'POST', body: data });
                     const json = await res.json();
                     if (res.ok && (json.success === 'true' || json.success === true)) {
                         form.reset();
